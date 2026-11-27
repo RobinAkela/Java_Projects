@@ -1,5 +1,5 @@
 /*
- * Labb 2
+ * Projekt 2
  * Används medan TextView inte är klar, så att TextController ändå kan skrivas
  * och provköras. Den ritar ingenting, den skriver bara ut vilken metod som anropades.
  *

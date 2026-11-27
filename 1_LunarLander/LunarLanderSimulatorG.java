@@ -1,5 +1,5 @@
 /*
- * Laboration 1, uppgift 2: grafisk simulering av Lunar Lander,
+ * Projekt 1, uppgift 2: grafisk simulering av Lunar Lander,
  * samt extrauppgift X1: autopilot. Kräver lunarlander.jar i samma mapp.
  *
  *   javac -cp lunarlander.jar LunarLanderSimulatorG.java

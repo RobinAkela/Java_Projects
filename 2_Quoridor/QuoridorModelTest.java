@@ -1,5 +1,5 @@
 /*
- * Labb 2, Quoridor med MVC, uppgift 1: JUnit-tester för modellen.
+ * Projekt 2, Quoridor med MVC, uppgift 1: JUnit-tester för modellen.
  *
  * Testar QuoridorModels metoder movePlayer, placeWall och hasWinner med både
  * giltiga och ogiltiga drag. Reglerna kontrolleras av QuoridorEngine, så testerna

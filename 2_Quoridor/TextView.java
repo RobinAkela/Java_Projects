@@ -1,5 +1,5 @@
 /*
- * Labb 2, Quoridor med MVC.
+ * Projekt 2, Quoridor med MVC.
  * 
  * Skriver ut brädet i terminalen: Pjäserna, väggarna, hur många väggar
  * varje spelare har kvar och modellens meddelande.

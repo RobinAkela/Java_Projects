@@ -1,5 +1,5 @@
 /*
- * Laboration 1, uppgift 1: textbaserad simulering av Lunar Lander.
+ * Projekt 1, uppgift 1: textbaserad simulering av Lunar Lander.
  * Kräver lunarlander.jar i samma mapp.
  *
  *   javac -cp lunarlander.jar LunarLanderSimulator.java

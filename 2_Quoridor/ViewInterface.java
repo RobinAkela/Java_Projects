@@ -1,5 +1,5 @@
 /*
- * Labb 2, Quoridor med MVC: vyns interface.
+ * Projekt 2, Quoridor med MVC: vyns interface.
  *
  * En vy visar spelet. Den hämtar själv allt den behöver från modellen,
  * så controllern behöver bara säga till när den ska rita om.

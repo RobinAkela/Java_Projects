@@ -1,5 +1,5 @@
 /*
- * Labb 2, Quoridor med MVC, extrauppgift X2: interfacet för det som kan observeras.
+ * Projekt 2, Quoridor med MVC, extrauppgift X2: interfacet för det som kan observeras.
  *
  * En klass som implementerar MyObservable håller en lista med observatörer
  * och meddelar alla i listan när något har ändrats.

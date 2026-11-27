@@ -1,5 +1,5 @@
 /*
- * Labb 2, Quoridor med MVC, extrauppgift X2: det grafiska gränssnittet som observatör.
+ * Projekt 2, Quoridor med MVC, extrauppgift X2: det grafiska gränssnittet som observatör.
  *
  * Ärver allt från GuiView och implementerar MyObserver.
  * När modellen meddelar att den har ändrats ritas fönstret om.

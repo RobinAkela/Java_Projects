@@ -1,4 +1,4 @@
-# Labb 5 – Reflektion
+# Projekt 5 – Reflektion
 
 Testerna körs med `./test.sh`.
 

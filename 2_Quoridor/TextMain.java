@@ -1,5 +1,5 @@
 /*
- * Lab 2, Quoridor with MVC, task 1: starts the text version of the game.
+ * Project 2, Quoridor with MVC, task 1: starts the text version of the game.
  * All .java files of the lab must be in the same folder.
  *
  *   javac TextMain.java

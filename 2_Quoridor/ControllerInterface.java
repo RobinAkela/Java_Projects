@@ -1,5 +1,5 @@
 /*
- * Lab 2, Quoridor with MVC: the interface of the Controller.
+ * Project 2, Quoridor with MVC: the interface of the Controller.
  *
  * A controller receives the players' commands, passes them on to the model and
  * then asks the view to draw again. TextController implements it by reading

@@ -1,5 +1,5 @@
 /*
- * Lab 2, Quoridor with MVC: a mock (stand-in) for the model.
+ * Project 2, Quoridor with MVC: a mock (stand-in) for the model.
  *
  * Used while QuoridorModel is not finished, so that TextView and TextController
  * can be written and tried anyway. It has the same methods as the real model but

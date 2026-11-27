@@ -1,6 +1,6 @@
 /*
- * Labb 2, Quoridor med MVC, uppgift 2: startar den grafiska versionen av spelet.
- * Alla .java-filer i labben måste ligga i samma mapp.
+ * Projekt 2, Quoridor med MVC, uppgift 2: startar den grafiska versionen av spelet.
+ * Alla .java-filer i projektet måste ligga i samma mapp.
  *
  *   javac GuiMain.java
  *   java GuiMain

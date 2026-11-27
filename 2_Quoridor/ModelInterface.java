@@ -1,5 +1,5 @@
 /*
- * Lab 2, Quoridor with MVC: the interface of the Model.
+ * Project 2, Quoridor with MVC: the interface of the Model.
  *
  * Lists the methods that the View and the Controller may call on the model.
  * QuoridorModel (the real model) and MockModel (a stand-in used while the real

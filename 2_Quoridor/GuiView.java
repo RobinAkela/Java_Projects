@@ -1,5 +1,5 @@
 /*
- * Labb 2, Quoridor med MVC, uppgift 2: det grafiska gränssnittet.
+ * Projekt 2, Quoridor med MVC, uppgift 2: det grafiska gränssnittet.
  *
  * GuiView är både vy och controller. Som vy visar den brädet som 81 knappar,
  * och som controller tar den emot klick och skickar dem vidare till modellen.

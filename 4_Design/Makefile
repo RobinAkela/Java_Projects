@@ -1,21 +1,21 @@
-# Labb 4: "make" plockar ut och kompilerar Java-filerna och gör PDF:en.
+# Projekt 4: "make" plockar ut och kompilerar Java-filerna och gör PDF:en.
 # "make run" kör testprogrammen, "make fail" visar de förbjudna anropen.
 JAVA = Uppgift1-Composite/Component.java Uppgift1-Composite/Leaf.java \
        Uppgift1-Composite/Composite.java Uppgift1-Composite/Client.java \
        Uppgift2-Human/human/Human.java Uppgift2-Human/HumanTest.java \
        Uppgift2-Human/HumanTestFail.java
 
-all: $(JAVA) labb4.pdf
+all: $(JAVA) design.pdf
 	cd Uppgift1-Composite && javac Client.java
 	cd Uppgift2-Human && javac HumanTest.java
 
-$(JAVA): labb4.nw
+$(JAVA): design.nw
 	mkdir -p $(dir $@)
-	notangle -R$@ labb4.nw > $@
+	notangle -R$@ design.nw > $@
 
-labb4.pdf: labb4.nw
-	noweave -n -delay labb4.nw > labb4.tex
-	pdflatex -halt-on-error labb4.tex
+design.pdf: design.nw
+	noweave -n -delay design.nw > design.tex
+	pdflatex -halt-on-error design.tex
 
 run: all
 	cd Uppgift1-Composite && java Client

@@ -1,6 +1,6 @@
 /*
- * Labb 2, Quoridor med MVC, extrauppgift X2: startar spelet med designmönstret Observer.
- * Alla .java-filer i labben måste ligga i samma mapp.
+ * Projekt 2, Quoridor med MVC, extrauppgift X2: startar spelet med designmönstret Observer.
+ * Alla .java-filer i projektet måste ligga i samma mapp.
  *
  *   javac ObserverMain.java
  *   java ObserverMain

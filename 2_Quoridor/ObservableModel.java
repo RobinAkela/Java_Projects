@@ -1,5 +1,5 @@
 /*
- * Labb 2, Quoridor med MVC, extrauppgift X2: en modell som meddelar sina observatörer.
+ * Projekt 2, Quoridor med MVC, extrauppgift X2: en modell som meddelar sina observatörer.
  *
  * Ärver allt från QuoridorModel och lägger till en lista med observatörer.
  * Efter varje drag meddelas alla registrerade observatörer.

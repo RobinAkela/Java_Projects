@@ -2,7 +2,7 @@
 \usepackage{noweb}
 \noweboptions{smallcode}
 \sloppy
-\title{Laboration 4 -- Några designmönster}
+\title{Projekt 4 -- Några designmönster}
 \author{Robin Akela, Edwin Taeby, Huraiz Akbar}
 \date{}
 \begin{document}
@@ -17,7 +17,7 @@ Både prylar och behållare har namn och vikt, så de attributen ligger i
 {\tt{}Component}. Därför är den en abstrakt klass och inte ett interface.
 {\tt{}getWeight} och {\tt{}toString} skrivs i subklasserna, som räknar olika.
 
-\nwfilename{labb4.nw}\nwbegincode{1}\moddef{Uppgift1-Composite/Component.java}\endmoddef
+\nwfilename{design.nw}\nwbegincode{1}\moddef{Uppgift1-Composite/Component.java}\endmoddef
 public abstract class Component \{
     String name;
     int weight;
@@ -81,7 +81,7 @@ public class Composite extends Component implements Iterable<Component> \{
 \}
 \nwendcode{}\nwbegindocs{6}\nwdocspar
 
-Testprogrammet gör labbens fem steg och visar iteratorerna innan något
+Testprogrammet gör uppgiftens fem steg och visar iteratorerna innan något
 tas bort.
 
 \nwenddocs{}\nwbegincode{7}\moddef{Uppgift1-Composite/Client.java}\endmoddef
@@ -160,7 +160,7 @@ toiletBag.remove(toothBag);
 \section{Fabriksmetod: Human}
 
 {\tt{}Human.create} väljer klass utifrån personnumrets tionde tecken: noll
-ger icke-binär, udda ger man och jämnt ger kvinna. Labbens exempel
+ger icke-binär, udda ger man och jämnt ger kvinna. Uppgiftens exempel
 skickar också namnet, så metoden tar både namn och personnummer.
 
 Varje subklass skickar sitt ord, till exempel \emph{kvinna}, till

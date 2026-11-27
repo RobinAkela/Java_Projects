@@ -2,7 +2,7 @@
 \usepackage{noweb}
 \noweboptions{smallcode}
 \sloppy
-\title{Laboration 4 -- Några designmönster}
+\title{Projekt 4 -- Några designmönster}
 \author{Robin Akela, Edwin Taeby, Huraiz Akbar}
 \date{}
 \begin{document}
@@ -81,7 +81,7 @@ public class Composite extends Component implements Iterable<Component> {
 }
 @
 
-Testprogrammet gör labbens fem steg och visar iteratorerna innan något
+Testprogrammet gör uppgiftens fem steg och visar iteratorerna innan något
 tas bort.
 
 <<Uppgift1-Composite/Client.java>>=
@@ -160,7 +160,7 @@ toiletBag.remove(toothBag);
 \section{Fabriksmetod: Human}
 
 [[Human.create]] väljer klass utifrån personnumrets tionde tecken: noll
-ger icke-binär, udda ger man och jämnt ger kvinna. Labbens exempel
+ger icke-binär, udda ger man och jämnt ger kvinna. Uppgiftens exempel
 skickar också namnet, så metoden tar både namn och personnummer.
 
 Varje subklass skickar sitt ord, till exempel \emph{kvinna}, till
