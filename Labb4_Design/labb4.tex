@@ -1,0 +1,313 @@
+\documentclass[a4paper]{article}
+\usepackage{noweb}
+\noweboptions{smallcode}
+\sloppy
+\title{Laboration 4 -- Några designmönster}
+\author{Robin Akela, Edwin Taeby, Huraiz Akbar}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Composite: en resväska}
+
+Klasserna följer mönstrets UML-diagram: {\tt{}Component}, {\tt{}Leaf} (en
+pryl), {\tt{}Composite} (en behållare) och {\tt{}Client} (testprogrammet).
+
+Både prylar och behållare har namn och vikt, så de attributen ligger i
+{\tt{}Component}. Därför är den en abstrakt klass och inte ett interface.
+{\tt{}getWeight} och {\tt{}toString} skrivs i subklasserna, som räknar olika.
+
+\nwfilename{labb4.nw}\nwbegincode{1}\moddef{Uppgift1-Composite/Component.java}\endmoddef
+public abstract class Component \{
+    String name;
+    int weight;
+
+    public Component(String name, int weight) \{
+        this.name = name;
+        this.weight = weight;
+    \}
+
+    public abstract int getWeight();
+    public abstract String toString();
+    public String getName() \{ return name; \}
+\}
+\nwendcode{}\nwbegindocs{2}\nwdocspar
+
+En pryl ger bara sin egen vikt och beskrivning.
+
+\nwenddocs{}\nwbegincode{3}\moddef{Uppgift1-Composite/Leaf.java}\endmoddef
+public class Leaf extends Component \{
+    public Leaf(String name, int weight) \{ super(name, weight); \}
+    public int getWeight() \{ return weight; \}
+    public String toString() \{ return name + " (" + weight + " g)"; \}
+\}
+\nwendcode{}\nwbegindocs{4}\nwdocspar
+
+En behållare har också en lista med barn. Bara den har {\tt{}add},
+{\tt{}remove} och {\tt{}getChild}, eftersom en pryl inte kan innehålla något.
+{\tt{}getWeight} och {\tt{}toString} går igenom alla barn vid varje anrop, så
+hela trädet kommer med. {\tt{}replace} drar in barnens rader ett steg.
+
+\nwenddocs{}\nwbegincode{5}\moddef{Uppgift1-Composite/Composite.java}\endmoddef
+import java.util.ArrayList;
+import java.util.Iterator;
+
+public class Composite extends Component implements Iterable<Component> \{
+    ArrayList<Component> children = new ArrayList<>();
+
+    public Composite(String name, int weight) \{ super(name, weight); \}
+
+    public void add(Component child) \{ children.add(child); \}
+    public void remove(Component child) \{ children.remove(child); \}
+    public Component getChild(int index) \{ return children.get(index); \}
+
+    public int getWeight() \{
+        int total = weight;
+        for (Component child : children) \{
+            total += child.getWeight();
+        \}
+        return total;
+    \}
+
+    public String toString() \{
+        String text = name + " (" + weight + " g)";
+        for (Component child : children) \{
+            text += "\\n    " + child.toString().replace("\\n", "\\n    ");
+        \}
+        return text;
+    \}
+
+    \LA{}iteratorerna\RA{}
+\}
+\nwendcode{}\nwbegindocs{6}\nwdocspar
+
+Testprogrammet gör labbens fem steg och visar iteratorerna innan något
+tas bort.
+
+\nwenddocs{}\nwbegincode{7}\moddef{Uppgift1-Composite/Client.java}\endmoddef
+import java.util.Iterator;
+
+public class Client \{
+    public static void main(String[] args) \{
+        \LA{}bygg resväskan\RA{}
+        \LA{}skriv ut vikt och innehåll\RA{}
+        \LA{}gå igenom resväskan med iteratorerna\RA{}
+        \LA{}ta bort några prylar och behållare\RA{}
+        \LA{}skriv ut vikt och innehåll\RA{}
+    \}
+\}
+\nwendcode{}\nwbegindocs{8}\nwdocspar
+
+Objektdiagram över det testprogrammet bygger:
+
+\begin{verbatim}
+Resväska : Composite (3500 g)
+ +-- T-shirt : Leaf (200 g)
+ +-- Jeans : Leaf (700 g)
+ +-- Byxor : Leaf (600 g)
+ +-- Bok : Leaf (400 g)
+ +-- Necessär : Composite (150 g)
+ |    +-- Tvål : Leaf (100 g)
+ |    +-- Schampo : Leaf (300 g)
+ |    +-- Hårspännen : Leaf (20 g)
+ |    +-- Tandpåse : Composite (10 g)
+ |         +-- Tandborste : Leaf (20 g)
+ |         +-- Tandkräm : Leaf (100 g)
+ +-- Skopåse : Composite (50 g)
+      +-- Sandaler : Leaf (500 g)
+\end{verbatim}
+
+\nwenddocs{}\nwbegincode{9}\moddef{bygg resväskan}\endmoddef
+Composite suitcase = new Composite("Resväska", 3500);
+suitcase.add(new Leaf("T-shirt", 200));
+suitcase.add(new Leaf("Jeans", 700));
+suitcase.add(new Leaf("Byxor", 600));
+Leaf book = new Leaf("Bok", 400);
+suitcase.add(book);
+
+Composite toiletBag = new Composite("Necessär", 150);
+suitcase.add(toiletBag);
+toiletBag.add(new Leaf("Tvål", 100));
+Leaf shampoo = new Leaf("Schampo", 300);
+toiletBag.add(shampoo);
+toiletBag.add(new Leaf("Hårspännen", 20));
+
+Composite toothBag = new Composite("Tandpåse", 10);
+toiletBag.add(toothBag);
+toothBag.add(new Leaf("Tandborste", 20));
+toothBag.add(new Leaf("Tandkräm", 100));
+
+Composite shoeBag = new Composite("Skopåse", 50);
+suitcase.add(shoeBag);
+shoeBag.add(new Leaf("Sandaler", 500));
+\nwendcode{}\nwbegindocs{10}\nwdocspar
+
+\nwenddocs{}\nwbegincode{11}\moddef{skriv ut vikt och innehåll}\endmoddef
+System.out.println("Total vikt: " + suitcase.getWeight() + " g");
+System.out.println(suitcase);
+System.out.println();
+\nwendcode{}\nwbegindocs{12}\nwdocspar
+
+Totalvikten ska bli 6650 g före borttagningen och 5270 g efter.
+
+\nwenddocs{}\nwbegincode{13}\moddef{ta bort några prylar och behållare}\endmoddef
+suitcase.remove(book);
+suitcase.remove(shoeBag);
+toiletBag.remove(shampoo);
+toiletBag.remove(toothBag);
+\nwendcode{}\nwbegindocs{14}\nwdocspar
+
+\section{Fabriksmetod: Human}
+
+{\tt{}Human.create} väljer klass utifrån personnumrets tionde tecken: noll
+ger icke-binär, udda ger man och jämnt ger kvinna. Labbens exempel
+skickar också namnet, så metoden tar både namn och personnummer.
+
+Varje subklass skickar sitt ord, till exempel \emph{kvinna}, till
+{\tt{}Human}, som skriver hela meningen i {\tt{}toString}. Subklasserna och
+konstruktorn i {\tt{}Human} saknar {\tt{}public}, så de syns bara inuti
+paketet {\tt{}human}. Testprogrammen ligger utanför paketet.
+
+\nwenddocs{}\nwbegincode{15}\moddef{Uppgift2-Human/human/Human.java}\endmoddef
+package human;
+
+public abstract class Human \{
+    String name;
+    String kind;
+
+    Human(String name, String kind) \{
+        this.name = name;
+        this.kind = kind;
+    \}
+
+    public String toString() \{
+        return "Jag är " + kind + " och heter " + name;
+    \}
+
+    public static Human create(String name, String pnr) \{
+        int digit = Integer.parseInt(pnr.substring(9, 10));
+        if (digit == 0) \{
+            return new NonBinary(name);
+        \} else if (digit % 2 == 1) \{
+            return new Man(name);
+        \} else \{
+            return new Woman(name);
+        \}
+    \}
+\}
+
+class NonBinary extends Human \{
+    NonBinary(String name) \{ super(name, "icke-binär"); \}
+\}
+
+class Woman extends Human \{
+    Woman(String name) \{ super(name, "kvinna"); \}
+\}
+
+class Man extends Human \{
+    Man(String name) \{ super(name, "man"); \}
+\}
+\nwendcode{}\nwbegindocs{16}\nwdocspar
+
+\nwenddocs{}\nwbegincode{17}\moddef{Uppgift2-Human/HumanTest.java}\endmoddef
+import human.Human;
+
+public class HumanTest \{
+    public static void main(String[] args) \{
+        Human billie = Human.create("Billie", "xxxxxx-560x");
+        Human anna = Human.create("Anna", "xxxxxx-642x");
+        Human magnus = Human.create("Magnus", "xxxxxx-011x");
+        System.out.println(billie);
+        System.out.println(anna);
+        System.out.println(magnus);
+    \}
+\}
+\nwendcode{}\nwbegindocs{18}\nwdocspar
+
+Den här versionen går inte att kompilera, och ger ett fel per rad.
+
+\nwenddocs{}\nwbegincode{19}\moddef{Uppgift2-Human/HumanTestFail.java}\endmoddef
+import human.*;
+
+public class HumanTestFail \{
+    public static void main(String[] args) \{
+        Human billie = new NonBinary("Billie");
+        Human anna = new Woman("Anna");
+        Human magnus = new Man("Magnus");
+        Human h = new Human()\{\};
+    \}
+\}
+\nwendcode{}\nwbegindocs{20}\nwdocspar
+
+\section{Iteratorer (X4)}
+
+Iteratorerna ligger inuti {\tt{}Composite}. Båda har en lista med noder som
+är kvar att besöka. {\tt{}next} tar ut den första noden, och är den en
+behållare läggs dess barn in i listan. Bredden först lägger barnen sist
+och djupet först lägger dem först. {\tt{}remove} krävs inte och är tom.
+
+\nwenddocs{}\nwbegincode{21}\moddef{lika i båda iteratorerna}\endmoddef
+ArrayList<Component> toVisit = new ArrayList<>();
+
+public boolean hasNext() \{ return toVisit.size() > 0; \}
+public void remove() \{ \}
+\nwendcode{}\nwbegindocs{22}\nwdocspar
+
+{\tt{}Iterable} har bara plats för en iterator, så den andra är
+bortkommenterad.
+
+\nwenddocs{}\nwbegincode{23}\moddef{iteratorerna}\endmoddef
+public Iterator<Component> iterator() \{
+    return new BreadthFirstIterator(this);
+    // return new DepthFirstIterator(this);
+\}
+
+static class BreadthFirstIterator implements Iterator<Component> \{
+    \LA{}lika i båda iteratorerna\RA{}
+
+    BreadthFirstIterator(Component root) \{ toVisit.add(root); \}
+
+    public Component next() \{
+        Component node = toVisit.remove(0);
+        if (node instanceof Composite container) \{
+            toVisit.addAll(container.children);
+        \}
+        return node;
+    \}
+\}
+
+static class DepthFirstIterator implements Iterator<Component> \{
+    \LA{}lika i båda iteratorerna\RA{}
+
+    DepthFirstIterator(Component root) \{ toVisit.add(root); \}
+
+    public Component next() \{
+        Component node = toVisit.remove(0);
+        if (node instanceof Composite container) \{
+            toVisit.addAll(0, container.children);
+        \}
+        return node;
+    \}
+\}
+\nwendcode{}\nwbegindocs{24}\nwdocspar
+
+Testprogrammet går igenom resväskan på två sätt och skriver bara ut
+nodernas namn, eftersom {\tt{}toString} ger hela innehållet.
+
+\nwenddocs{}\nwbegincode{25}\moddef{gå igenom resväskan med iteratorerna}\endmoddef
+System.out.println("Med hasNext() och next():");
+Iterator<Component> it = suitcase.iterator();
+while (it.hasNext()) \{
+    System.out.println(it.next().getName());
+\}
+System.out.println();
+
+System.out.println("Med for-each:");
+for (Component co : suitcase) \{
+    System.out.println(co.getName());
+\}
+System.out.println();
+\nwendcode{}\nwbegindocs{26}\nwdocspar
+
+\end{document}
+\nwenddocs{}
