@@ -17,5 +17,5 @@ Mindre och större Java-projekt, från matematisk modellering till spel, nätver
 - **Projek 2** och **5** använder JUnit 5. Ladda ner
   [`junit-platform-console-standalone-1.14.4.jar`](https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.14.4/)
   och lägg den i `5_Yatzy/lib/` respektive `2_Quoridor/`. 5 körs med `./test.sh`.
-- **Projekt 3**: starta `Server4713` och sedan `RPS` (grafisk) eller `TextClient`. `RPSSkel`, `Server4713` och `Gameboard` är kursens utgångskod.
+- **Projekt 3**: starta `Server4713` och sedan `RPS` (grafisk) eller `TextClient`. `RPSSkel`, `Server4713` och `Gameboard` är utgångskod.
 - **Projekt 4**: `make` plockar ut Java-filerna ur `4.nw` och bygger PDF:en, `make run` kör testerna.
